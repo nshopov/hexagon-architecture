@@ -1,5 +1,7 @@
 package mobi.emergent.shop.adapter.out.persistance;
 
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
 import mobi.emergent.shop.application.port.out.persistance.CartRepository;
 import mobi.emergent.shop.application.port.out.persistance.ProductRepository;
 import mobi.emergent.shop.model.cart.Cart;
@@ -21,27 +23,25 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static mobi.emergent.shop.model.money.TestMoneyFactory.euros;
 import static mobi.emergent.shop.model.product.TestProductFactory.createTestProduct;
 
-public abstract class AbstractCartRepositoryTest <T extends CartRepository, U extends ProductRepository> {
-    private T cartRepository;
-    private U productRepository;
+public abstract class AbstractCartRepositoryTest {
+    @Inject Instance<ProductRepository> productRepositoryInstance;
+    @Inject Instance<CartRepository> cartRepositoryInstance;
+
+    private CartRepository cartRepository;
+    private ProductRepository productRepository;
 
     private static final Product TEST_PRODUCT_1 = createTestProduct(euros(19,99));
     private static final Product TEST_PRODUCT_2 = createTestProduct(euros(1,49));
     private static final AtomicInteger CUSTOMER_ID_SEQUENCE_GENERATOR = new AtomicInteger();
 
-
-    protected abstract T createCartRepository();
-
-    protected abstract U createProductRepository();
-
     @BeforeEach
     void initRepositories() {
-        cartRepository = createCartRepository();
+        cartRepository = cartRepositoryInstance.get();
         persistTestProducts();
     }
 
     private void persistTestProducts() {
-        productRepository = createProductRepository();
+        productRepository = productRepositoryInstance.get();
         productRepository.save(TEST_PRODUCT_1);
         productRepository.save(TEST_PRODUCT_2);
     }

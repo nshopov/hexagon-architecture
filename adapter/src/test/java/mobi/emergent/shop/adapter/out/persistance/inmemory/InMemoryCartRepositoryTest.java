@@ -1,16 +1,8 @@
 package mobi.emergent.shop.adapter.out.persistance.inmemory;
 
+import io.quarkus.test.junit.QuarkusTest;
 import mobi.emergent.shop.adapter.out.persistance.AbstractCartRepositoryTest;
 import mobi.emergent.shop.adapter.out.persistance.AbstractProductRepositoryTest;
 
-public class InMemoryCartRepositoryTest extends AbstractCartRepositoryTest<InMemoryCartRepository, InMemoryProductRepository> {
-    @Override
-    protected InMemoryCartRepository createCartRepository() {
-        return new InMemoryCartRepository();
-    }
-
-    @Override
-    protected InMemoryProductRepository createProductRepository() {
-        return new InMemoryProductRepository();
-    }
-}
+@QuarkusTest
+public class InMemoryCartRepositoryTest extends AbstractCartRepositoryTest { }

@@ -1,5 +1,7 @@
 package mobi.emergent.shop.adapter.out.persistance.jpa;
 
+import io.quarkus.arc.lookup.LookupIfProperty;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.TypedQuery;
@@ -11,6 +13,8 @@ import mobi.emergent.shop.model.product.ProductId;
 import java.util.List;
 import java.util.Optional;
 
+@ApplicationScoped
+@LookupIfProperty(name = "persistence", stringValue = "mysql")
 public class JpaProductRepository implements ProductRepository {
     private final EntityManagerFactory entityManagerFactory;
 

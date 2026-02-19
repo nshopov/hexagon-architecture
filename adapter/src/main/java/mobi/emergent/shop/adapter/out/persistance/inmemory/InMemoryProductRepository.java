@@ -1,5 +1,7 @@
 package mobi.emergent.shop.adapter.out.persistance.inmemory;
 
+import io.quarkus.arc.lookup.LookupIfProperty;
+import jakarta.enterprise.context.ApplicationScoped;
 import mobi.emergent.shop.adapter.out.persistance.DemoProducts;
 import mobi.emergent.shop.application.port.out.persistance.ProductRepository;
 import mobi.emergent.shop.model.product.Product;
@@ -11,6 +13,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
+@LookupIfProperty(name = "persistence", stringValue = "inmemory", lookupIfMissing = true)
+@ApplicationScoped
 public class InMemoryProductRepository implements ProductRepository {
     private final Map<ProductId, Product> products = new ConcurrentHashMap<> ();
 

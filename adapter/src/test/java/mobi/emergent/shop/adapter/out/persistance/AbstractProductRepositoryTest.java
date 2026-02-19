@@ -1,25 +1,29 @@
 package mobi.emergent.shop.adapter.out.persistance;
 
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
 import mobi.emergent.shop.application.port.out.persistance.ProductRepository;
 import mobi.emergent.shop.model.product.Product;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 
 import java.util.List;
 
-public abstract class AbstractProductRepositoryTest <T extends ProductRepository> {
-    private T productRepository;
+public abstract class AbstractProductRepositoryTest {
+    @Inject Instance<ProductRepository> productRepositoryInstance;
+
+    private ProductRepository productRepository;
 
 
     @BeforeEach
     void initRepository() {
-        productRepository = createProductRepository();
+        productRepository = productRepositoryInstance.get();
     }
-
-    protected abstract T createProductRepository();
 
     @Test
     void givenTestProducts_findByNameOrDescription_returnMatchingProducts() {
