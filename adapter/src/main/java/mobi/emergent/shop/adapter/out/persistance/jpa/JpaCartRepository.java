@@ -41,7 +41,7 @@ public class JpaCartRepository implements CartRepository {
     public void deleteById(CustomerId customerId) {
         try(EntityManager entityManager = entityanagerFactory.createEntityManager()) {
             EntityTransaction txn = entityManager.getTransaction();
-            txn.begin();;
+            txn.begin();
             CartJpaEntity cartJpaEntity = entityManager.find(CartJpaEntity.class, customerId.value());
 
             if (cartJpaEntity != null) {

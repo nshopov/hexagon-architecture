@@ -12,8 +12,6 @@ import mobi.emergent.shop.model.product.Product;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import javax.swing.text.html.Option;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 
@@ -70,8 +68,8 @@ public abstract class AbstractCartRepositoryTest {
         Optional<Cart> cart = cartRepository.findByCustomerId(customerId);
         assertThat(cart).isNotEmpty();
         assertThat(cart.get().id()).isEqualTo(customerId);
-        assertThat(cart.get().lineItems().get(0).product()).isEqualTo(TEST_PRODUCT_1);
-        assertThat(cart.get().lineItems().get(0).quantity()).isEqualTo(1);
+        assertThat(cart.get().lineItems().getFirst().product()).isEqualTo(TEST_PRODUCT_1);
+        assertThat(cart.get().lineItems().getFirst().quantity()).isEqualTo(1);
     }
 
     @Test
@@ -90,8 +88,8 @@ public abstract class AbstractCartRepositoryTest {
         assertThat(aCart).isNotEmpty();
         assertThat(aCart.get().id()).isEqualTo(customerId);
         assertThat(aCart.get().lineItems()).hasSize(1);
-        assertThat(aCart.get().lineItems().get(0).product()).isEqualTo(TEST_PRODUCT_2);
-        assertThat(aCart.get().lineItems().get(0).quantity()).isEqualTo(2);
+        assertThat(aCart.get().lineItems().getFirst().product()).isEqualTo(TEST_PRODUCT_2);
+        assertThat(aCart.get().lineItems().getFirst().quantity()).isEqualTo(2);
     }
 
     @Test

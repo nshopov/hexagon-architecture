@@ -90,7 +90,6 @@ public class CartsControllerTest {
 
     @Test
     void givenAnInvalidProductId_addLineItem_returnsAnError() {
-        CustomerId customerId = TEST_CUSTOMER_ID;
         String productId = "";
         int quantity = 5;
 
@@ -98,7 +97,7 @@ public class CartsControllerTest {
                 given()
                         .queryParam("productId", productId)
                         .queryParam("quantity", quantity)
-                        .post("/carts/" + customerId.value() + "/line-items")
+                        .post("/carts/" + TEST_CUSTOMER_ID.value() + "/line-items")
                         .then()
                         .extract()
                         .response();
